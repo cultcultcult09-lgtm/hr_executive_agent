@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Executive Agent MVP</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login / Role Selection Screen -->
+    <div id="login-screen" class="screen-container">
+        <div class="glass-card login-card">
+            <div class="logo">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h2>HR Executive Agent</h2>
+            <p>보안 통제 시스템에 접근합니다. 역할을 선택해주세요.</p>
+            
+            <div class="role-selector">
+                <button class="btn-role" data-role="A본부장">A본부장</button>
+                <button class="btn-role" data-role="B본부장">B본부장</button>
+                <button class="btn-role" data-role="HR관리자">HR 시스템 관리자</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Screen -->
+    <div id="main-screen" class="screen-container hidden">
+        <nav class="sidebar">
+            <div class="logo-small"><i class="fa-solid fa-user-tie"></i> HR Agent</div>
+            <div class="current-user">
+                <i class="fa-solid fa-user-shield"></i> <span id="user-display"></span>
+            </div>
+            
+            <!-- Data Ingestion (Only for Admin) -->
+            <div id="admin-panel" class="hidden">
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+                <div class="admin-title">데이터 관리 (Admin)</div>
+                <label class="btn-upload">
+                    <i class="fa-solid fa-upload"></i> CSV 업로드
+                    <input type="file" id="csv-upload" accept=".csv" style="display: none;">
+                </label>
+                <div id="upload-status" class="status-text">데이터 대기 중</div>
+            </div>
+            
+            <div class="nav-bottom">
+                <button id="btn-logout"><i class="fa-solid fa-sign-out-alt"></i> 로그아웃</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-area">
+            <header class="dashboard-header">
+                <h1 id="dashboard-title">통합 대시보드</h1>
+                <div class="date-display" id="current-date"></div>
+            </header>
+            
+            <div class="stats-row">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-title">조직 총 인원</div>
+                        <div class="stat-value" id="stat-total-emp">-</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon alert"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-title">고위험 이탈군 (>70%)</div>
+                        <div class="stat-value" id="stat-risk">-</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-won-sign"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-title">평균 연봉</div>
+                        <div class="stat-value" id="stat-salary">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-container glass-card">
+                    <h3>부서별 성과 등급 분포</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div class="chart-container glass-card">
+                    <h3>퇴사 위험도 비중</h3>
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <aside class="chat-area glass-card">
+            <div class="chat-header">
+                <i class="fa-solid fa-robot"></i> AI 비서 (RAG 질의)
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="content">안녕하십니까. 무엇을 도와드릴까요? (우선 관리자가 데이터를 업로드해야 권한에 맞는 질의응답이 가능합니다.)</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="예: 우리 본부 퇴사 위험군 알려줘" autocomplete="off">
+                <button id="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
